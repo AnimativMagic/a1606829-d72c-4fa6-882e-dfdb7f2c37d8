@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    restart: always
+    ports:
+      - 4000:3000
+    volumes:
+      - ${HOST_PROJECT_DIR}:/app
+      - /app/.next
+    networks:
+      - claude_network
+
+networks:
+  claude_network:
+    external: true
